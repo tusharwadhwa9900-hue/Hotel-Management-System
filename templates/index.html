@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grand Horizon Hotel - Admin Management Portal</title>
+  <!-- Google Fonts: Outfit & Fira Code for receipt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ----------------- CSS VARIABLES & THEMING ----------------- */
+    :root {
+      --bg-gradient: radial-gradient(circle at top right, #0f172a, #020617);
+      --card-bg: rgba(30, 41, 59, 0.6);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      
+      /* Glowing Theme Palette */
+      --primary: #0ea5e9; /* Cyan */
+      --primary-hover: #38bdf8;
+      --secondary: #8b5cf6; /* Purple */
+      --secondary-hover: #a78bfa;
+      --accent: #f43f5e; /* Rose/Pink */
+      --accent-hover: #fb7185;
+      --success: #10b981; /* Emerald */
+      --success-bg: rgba(16, 185, 129, 0.1);
+      --warning: #f59e0b; /* Amber */
+      --warning-bg: rgba(245, 158, 11, 0.1);
+      
+      --shadow-glow: 0 0 20px rgba(14, 165, 233, 0.15);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ----------------- RESET & BASE STYLES ----------------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #020617;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+
+    /* ----------------- LAYOUT CONTAINERS ----------------- */
+    .app-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    /* ----------------- LOGIN PANEL ----------------- */
+    .login-wrapper {
+      width: 100%;
+      max-width: 450px;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .login-header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.5px;
+    }
+
+    .login-header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* ----------------- FORM COMPONENTS ----------------- */
+    .form-group {
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .form-label {
+      display: block;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-control {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      color: var(--text-main);
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.2);
+    }
+
+    .btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border: none;
+      border-radius: 10px;
+      padding: 0.85rem 1.5rem;
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 15px rgba(14, 165, 233, 0.25);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: rgba(51, 65, 85, 0.5);
+      border: 1px solid var(--card-border);
+      box-shadow: none;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(51, 65, 85, 0.8);
+      box-shadow: none;
+    }
+
+    .btn-danger {
+      background: var(--accent);
+      box-shadow: 0 4px 15px rgba(244, 63, 94, 0.25);
+    }
+
+    .btn-danger:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 6px 20px rgba(244, 63, 94, 0.4);
+    }
+
+    /* ----------------- DASHBOARD CONTAINER ----------------- */
+    .dashboard-wrapper {
+      width: 100%;
+      max-width: 1200px;
+      display: none; /* Shown after successful login */
+      flex-direction: column;
+      gap: 2rem;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .brand-title {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logout-box {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .user-tag {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      background: rgba(30, 41, 59, 0.6);
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+    }
+
+    /* ----------------- TABS NAVIGATION ----------------- */
+    .tabs-nav {
+      display: flex;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--card-border);
+      padding: 0.4rem;
+      border-radius: 12px;
+      gap: 0.5rem;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.8rem 1.2rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .tab-btn.active {
+      color: var(--text-main);
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      box-shadow: 0 4px 15px rgba(14, 165, 233, 0.2);
+    }
+
+    /* ----------------- DASHBOARD SECTIONS ----------------- */
+    .tab-content {
+      display: none;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .tab-content.active {
+      display: flex;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ----------------- DATA GRID COMPONENT ----------------- */
+    .data-grid-container {
+      overflow-x: auto;
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+    }
+
+    .data-grid {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    .data-grid th {
+      background: rgba(30, 41, 59, 0.8);
+      color: var(--text-main);
+      padding: 1rem;
+      font-weight: 600;
+      border-bottom: 1px solid var(--card-border);
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+    }
+
+    .data-grid td {
+      padding: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      vertical-align: middle;
+    }
+
+    .data-grid tr:hover td {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.35rem 0.7rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .status-badge.available {
+      color: var(--success);
+      background: var(--success-bg);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .status-badge.booked {
+      color: var(--warning);
+      background: var(--warning-bg);
+      border: 1px solid rgba(245, 158, 11, 0.2);
+    }
+
+    /* Action icon buttons */
+    .action-btn-row {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .icon-btn-delete {
+      background: rgba(244, 63, 94, 0.1);
+      border: 1px solid rgba(244, 63, 94, 0.2);
+      color: var(--accent);
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      font-weight: 500;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: var(--transition);
+    }
+
+    .icon-btn-delete:hover {
+      background: var(--accent);
+      color: var(--text-main);
+      border-color: var(--accent);
+    }
+
+    /* ----------------- BOOKING CALCULATION PANEL ----------------- */
+    .calc-row {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin: 1.5rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .calc-row span:first-child {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .calc-row span.val {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* ----------------- INVOICE MONOSPACE TEXTBOX ----------------- */
+    .receipt-textarea {
+      width: 100%;
+      background: #020617;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      color: #38bdf8;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85rem;
+      padding: 1.5rem;
+      resize: none;
+      line-height: 1.5;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8);
+      margin-bottom: 1.5rem;
+    }
+
+    .receipt-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* ----------------- ANIMATIONS ----------------- */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Custom Toast Message */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--card-border);
+      border-left: 4px solid var(--primary);
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      color: var(--text-main);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      z-index: 1000;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast.success {
+      border-left-color: var(--success);
+    }
+
+    .toast.error {
+      border-left-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- 1. LOGIN SCREEN -->
+    <div id="loginSection" class="login-wrapper">
+      <div class="login-header">
+        <h1>Grand Horizon</h1>
+        <p>Hotel Administration Login Panel</p>
+      </div>
+      <div class="glass-card">
+        <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+          <div class="form-group">
+            <label class="form-label" for="username">Username</label>
+            <input type="text" id="username" class="form-control" placeholder="admin" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn">
+            <span>Secure Log In</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 2. DASHBOARD SCREEN -->
+    <div id="dashboardSection" class="dashboard-wrapper">
+      <div class="dashboard-header">
+        <div class="brand-title">
+          <span>🏨 Grand Horizon Hotel Dashboard</span>
+        </div>
+        <div class="logout-box">
+          <span class="user-tag">Admin: active</span>
+          <button onclick="handleLogout()" class="btn btn-secondary" style="width: auto; padding: 0.5rem 1rem; font-size: 0.9rem;">
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Buttons Navigation -->
+      <div class="tabs-nav">
+        <button id="btnTab1" class="tab-btn active" onclick="switchTab(1)">Customers Registry</button>
+        <button id="btnTab2" class="tab-btn" onclick="switchTab(2)">Room Configuration</button>
+        <button id="btnTab3" class="tab-btn" onclick="switchTab(3)">Dynamic Booking Engine</button>
+        <button id="btnTab4" class="tab-btn" onclick="switchTab(4)">Checkout & Billing</button>
+      </div>
+
+      <!-- TAB 1: CUSTOMERS REGISTRY -->
+      <div id="tabContent1" class="tab-content active grid-2col">
+        <!-- Add Customer Card -->
+        <div class="glass-card">
+          <h2 style="font-size: 1.4rem; margin-bottom: 1.5rem;">Add New Guest</h2>
+          <form id="customerForm" onsubmit="handleCustomerSubmit(event)">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" id="custName" class="form-control" placeholder="e.g. John Doe" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Mobile Number</label>
+              <input type="text" id="custMobile" class="form-control" placeholder="e.g. 9876543210" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">ID / Passport Number</label>
+              <input type="text" id="custIdNumber" class="form-control" placeholder="e.g. Passport/ID" required>
+            </div>
+            <button type="submit" class="btn">
+              <span>Save Guest</span>
+            </button>
+          </form>
+        </div>
+        <!-- Customer Data Grid -->
+        <div class="glass-card" style="padding: 2rem;">
+          <h2 style="font-size: 1.4rem; margin-bottom: 1.5rem;">Registered Customers</h2>
+          <div class="data-grid-container">
+            <table class="data-grid">
+              <thead>
+                <tr>
+                  <th>Full Name</th>
+                  <th>Mobile Number</th>
+                  <th>ID Number</th>
+                  <th style="width: 100px;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="customersTableBody">
+                <!-- Dynamically generated rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: ROOM CONFIGURATION -->
+      <div id="tabContent2" class="tab-content grid-2col">
+        <!-- Configure Room Card -->
+        <div class="glass-card">
+          <h2 style="font-size: 1.4rem; margin-bottom: 1.5rem;">Configure Room</h2>
+          <form id="roomForm" onsubmit="handleRoomSubmit(event)">
+            <div class="form-group">
+              <label class="form-label">Room Number</label>
+              <input type="text" id="roomNum" class="form-control" placeholder="e.g. 101" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Room Type</label>
+              <select id="roomType" class="form-control" required style="appearance: none;">
+                <option value="" disabled selected>Select Room Type</option>
+                <option value="Standard">Standard</option>
+                <option value="Deluxe">Deluxe</option>
+                <option value="Suite">Suite</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Price per Night ($)</label>
+              <input type="number" step="0.01" id="roomPrice" class="form-control" placeholder="e.g. 150.00" required>
+            </div>
+            <button type="submit" class="btn">
+              <span>Configure Room</span>
+            </button>
+          </form>
+        </div>
+        <!-- Rooms Table Grid -->
+        <div class="glass-card" style="padding: 2rem;">
+          <h2 style="font-size: 1.4rem; margin-bottom: 1.5rem;">Rooms Registry Status</h2>
+          <div class="data-grid-container">
+            <table class="data-grid">
+              <thead>
+                <tr>
+                  <th>Room Number</th>
+                  <th>Room Type</th>
+                  <th>Price / Night</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="roomsTableBody">
+                <!-- Dynamically generated rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: DYNAMIC BOOKING ENGINE -->
+      <div id="tabContent3" class="tab-content" style="max-width: 700px; margin: 0 auto; width: 100%;">
+        <div class="glass-card" style="padding: 2.5rem;">
+          <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; text-align: center;">Book a Room</h2>
+          <form id="bookingForm" onsubmit="handleBookingSubmit(event)">
+            <div class="form-group">
+              <label class="form-label">Select Customer</label>
+              <select id="bookingCustomer" class="form-control" required>
+                <option value="" disabled selected>Choose a Guest...</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Select Available Room</label>
+              <select id="bookingRoom" class="form-control" onchange="calculateBookingCost()" required>
+                <option value="" disabled selected>Choose a Room...</option>
+              </select>
+            </div>
+            <div class="grid-2col" style="grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Check-In Date</label>
+                <input type="date" id="bookingCheckIn" class="form-control" onchange="calculateBookingCost()" required>
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Check-Out Date</label>
+                <input type="date" id="bookingCheckOut" class="form-control" onchange="calculateBookingCost()" required>
+              </div>
+            </div>
+            
+            <div class="calc-row">
+              <span>Nights Stayed:</span>
+              <span id="bookingNightsText" class="val" style="color: var(--text-main); font-size: 1rem;">0 nights</span>
+            </div>
+            
+            <div class="calc-row" style="background: rgba(14, 165, 233, 0.08); border-color: rgba(14, 165, 233, 0.2);">
+              <span>Estimated Total Cost:</span>
+              <span id="bookingCostVal" class="val">$0.00</span>
+            </div>
+
+            <button type="submit" class="btn">
+              <span>Confirm & Process Booking</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB 4: AUTOMATED CHECKOUT & BILLING -->
+      <div id="tabContent4" class="tab-content" style="max-width: 800px; margin: 0 auto; width: 100%;">
+        <div class="glass-card" style="padding: 2.5rem;">
+          <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; text-align: center;">Process Checkout & Billing</h2>
+          <div class="form-group">
+            <label class="form-label">Select Active Booking</label>
+            <select id="checkoutBooking" class="form-control" onchange="handleCheckoutBookingChange()">
+              <option value="" disabled selected>Choose a Booking...</option>
+            </select>
+          </div>
+          
+          <textarea id="invoiceDisplay" class="receipt-textarea" rows="18" readonly placeholder="Invoice receipt details will be generated here upon processing..."></textarea>
+          
+          <button id="btnProcessCheckout" onclick="processCheckout()" class="btn" style="background: linear-gradient(135deg, var(--success), var(--primary)); box-shadow: 0 4px 15px rgba(16, 185, 129, 0.25);">
+            <span>Process Checkout & Release Room</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Toast Notification element -->
+  <div id="toast" class="toast">
+    <span id="toastMsg">Notification message</span>
+  </div>
+
+  <!-- ----------------- JAVASCRIPT LOGIC ----------------- -->
+  <script>
+    const API_BASE = ""; // points to root on same domain
+    let activeTabId = 1;
+    let availableRooms = [];
+
+    // Helper functions for Toast Alerts (Simulating anvil.alert)
+    function showToast(message, isSuccess = true) {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toastMsg");
+      
+      toast.className = "toast show " + (isSuccess ? "success" : "error");
+      toastMsg.textContent = message;
+      
+      setTimeout(() => {
+        toast.className = "toast";
+      }, 4000);
+    }
+
+    // ----------------- LOGIN LOGIC -----------------
+    async function handleLoginSubmit(event) {
+      event.preventDefault();
+      const usernameInput = document.getElementById("username").value.trim();
+      const passwordInput = document.getElementById("password").value;
+
+      if (!usernameInput || !passwordInput) {
+        showToast("Please enter username and password.", false);
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_BASE}/api/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username: usernameInput, password: passwordInput })
+        });
+        
+        const data = await response.json();
+        if (response.ok && data.success) {
+          showToast("Admin authenticated successfully!");
+          // Hide login, show dashboard
+          document.getElementById("loginSection").style.display = "none";
+          document.getElementById("dashboardSection").style.display = "flex";
+          // Load dashboard data
+          refreshAllData();
+        } else {
+          showToast(data.error || "Login failed. Incorrect credentials.", false);
+        }
+      } catch (err) {
+        showToast("Failed to connect to the backend authentication service.", false);
+      }
+    }
+
+    function handleLogout() {
+      // Clear fields
+      document.getElementById("username").value = "";
+      document.getElementById("password").value = "";
+      // Toggle views
+      document.getElementById("dashboardSection").style.display = "none";
+      document.getElementById("loginSection").style.display = "block";
+      showToast("Logged out successfully.");
+    }
+
+    // ----------------- TAB CONTROL LOGIC -----------------
+    function switchTab(tabIndex) {
+      activeTabId = tabIndex;
+      
+      // Update Tab button CSS active classes
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById(`btnTab${i}`);
+        const content = document.getElementById(`tabContent${i}`);
+        if (i === tabIndex) {
+          btn.classList.add("active");
+          content.classList.add("active");
+        } else {
+          btn.classList.remove("active");
+          content.classList.remove("active");
+        }
+      }
+      
+      // Load/Refresh tab data
+      refreshAllData();
+    }
+
+    // ----------------- FETCH & RENDER DATA -----------------
+    async function refreshAllData() {
+      try {
+        await Promise.all([
+          loadCustomers(),
+          loadRooms(),
+          loadAvailableRooms(),
+          loadActiveBookings()
+        ]);
+      } catch (err) {
+        console.error("Error refreshing dashboard data:", err);
+      }
+    }
+
+    async function loadCustomers() {
+      const response = await fetch(`${API_BASE}/api/customers`);
+      const customers = await response.json();
+      
+      // 1. Fill Grid table rows
+      const tableBody = document.getElementById("customersTableBody");
+      tableBody.innerHTML = "";
+      if (customers.length === 0) {
+        tableBody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--text-muted);">No customers registered.</td></tr>`;
+      } else {
+        customers.forEach(cust => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${escapeHtml(cust.name)}</td>
+            <td>${escapeHtml(cust.mobile)}</td>
+            <td>${escapeHtml(cust.id_number)}</td>
+            <td>
+              <div class="action-btn-row">
+                <button class="icon-btn-delete" onclick="deleteCustomer(${cust.id}, '${escapeHtml(cust.name)}')">Delete</button>
+              </div>
+            </td>
+          `;
+          tableBody.appendChild(tr);
+        });
+      }
+
+      // 2. Fill customer select in Booking tab
+      const select = document.getElementById("bookingCustomer");
+      select.innerHTML = '<option value="" disabled selected>Choose a Guest...</option>';
+      customers.forEach(cust => {
+        const opt = document.createElement("option");
+        opt.value = cust.id;
+        opt.textContent = `${cust.name} (ID: ${cust.id_number})`;
+        select.appendChild(opt);
+      });
+    }
+
+    async function loadRooms() {
+      const response = await fetch(`${API_BASE}/api/rooms`);
+      const rooms = await response.json();
+      
+      const tableBody = document.getElementById("roomsTableBody");
+      tableBody.innerHTML = "";
+      if (rooms.length === 0) {
+        tableBody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--text-muted);">No rooms configured.</td></tr>`;
+      } else {
+        rooms.forEach(room => {
+          const badgeClass = room.status.toLowerCase() === 'available' ? 'available' : 'booked';
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${escapeHtml(room.room_number)}</td>
+            <td>${escapeHtml(room.room_type)}</td>
+            <td>$${parseFloat(room.price).toFixed(2)}</td>
+            <td><span class="status-badge ${badgeClass}">${room.status}</span></td>
+          `;
+          tableBody.appendChild(tr);
+        });
+      }
+    }
+
+    async function loadAvailableRooms() {
+      const response = await fetch(`${API_BASE}/api/rooms/available`);
+      availableRooms = await response.json();
+      
+      const select = document.getElementById("bookingRoom");
+      select.innerHTML = '<option value="" disabled selected>Choose a Room...</option>';
+      availableRooms.forEach(room => {
+        const opt = document.createElement("option");
+        opt.value = room.id;
+        opt.textContent = `Room ${room.room_number} (${room.room_type}) - $${room.price.toFixed(2)}/night`;
+        select.appendChild(opt);
+      });
+    }
+
+    async function loadActiveBookings() {
+      const response = await fetch(`${API_BASE}/api/bookings/active`);
+      const bookings = await response.json();
+      
+      const select = document.getElementById("checkoutBooking");
+      select.innerHTML = '<option value="" disabled selected>Choose a Booking...</option>';
+      bookings.forEach(b => {
+        const opt = document.createElement("option");
+        opt.value = b.id;
+        opt.dataset.json = JSON.stringify(b);
+        opt.textContent = `Room ${b.room.room_number} for ${b.customer.name} ($${b.total_cost.toFixed(2)})`;
+        select.appendChild(opt);
+      });
+    }
+
+    // ----------------- CRUD SUBMIT HANDLERS -----------------
+    
+    // Save Guest Form
+    async function handleCustomerSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById("custName").value.trim();
+      const mobile = document.getElementById("custMobile").value.trim();
+      const id_number = document.getElementById("custIdNumber").value.trim();
+
+      if (!name || !mobile || !id_number) {
+        showToast("All customer fields are required.", false);
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_BASE}/api/customers`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, mobile, id_number })
+        });
+        
+        const data = await response.json();
+        if (response.ok && data.success) {
+          showToast("Customer registered successfully!");
+          document.getElementById("customerForm").reset();
+          refreshAllData();
+        } else {
+          showToast(data.error || "Failed to register customer.", false);
+        }
+      } catch (err) {
+        showToast("Error communicating with server.", false);
+      }
+    }
+
+    // Delete customer
+    async function deleteCustomer(id, name) {
+      const confirmDelete = confirm(`Are you sure you want to delete guest "${name}"?\nThis will release their booked room and delete associated records.`);
+      if (!confirmDelete) return;
+
+      try {
+        const response = await fetch(`${API_BASE}/api/customers/${id}`, {
+          method: "DELETE"
+        });
+        
+        if (response.ok) {
+          showToast("Guest deleted successfully.");
+          refreshAllData();
+        } else {
+          showToast("Failed to delete customer.", false);
+        }
+      } catch (err) {
+        showToast("Error connecting to server.", false);
+      }
+    }
+
+    // Add Room Form
+    async function handleRoomSubmit(event) {
+      event.preventDefault();
+      const room_number = document.getElementById("roomNum").value.trim();
+      const room_type = document.getElementById("roomType").value;
+      const price = parseFloat(document.getElementById("roomPrice").value);
+
+      if (!room_number || !room_type || isNaN(price) || price <= 0) {
+        showToast("Please verify room configuration fields. Price must be positive.", false);
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_BASE}/api/rooms`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ room_number, room_type, price })
+        });
+        
+        const data = await response.json();
+        if (response.ok && data.success) {
+          showToast(`Room ${room_number} configured successfully!`);
+          document.getElementById("roomForm").reset();
+          refreshAllData();
+        } else {
+          showToast(data.error || "Failed to configure room.", false);
+        }
+      } catch (err) {
+        showToast("Error saving room configuration.", false);
+      }
+    }
+
+    // ----------------- BOOKING CALCULATION & SUBMIT -----------------
+    async function calculateBookingCost() {
+      const roomId = document.getElementById("bookingRoom").value;
+      const checkIn = document.getElementById("bookingCheckIn").value;
+      const checkOut = document.getElementById("bookingCheckOut").value;
+
+      const nightsText = document.getElementById("bookingNightsText");
+      const costVal = document.getElementById("bookingCostVal");
+
+      if (!roomId || !checkIn || !checkOut) {
+        nightsText.textContent = "0 nights";
+        costVal.textContent = "$0.00";
+        return;
+      }
+
+      // Find room price
+      const selectedRoom = availableRooms.find(r => r.id == roomId);
+      if (!selectedRoom) return;
+
+      try {
+        const response = await fetch(`${API_BASE}/api/bookings/calculate`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ price: selectedRoom.price, check_in: checkIn, check_out: checkOut })
+        });
+        
+        const data = await response.json();
+        
+        if (data.nights <= 0) {
+          nightsText.textContent = "Checkout must be after check-in";
+          nightsText.style.color = "var(--accent)";
+          costVal.textContent = "$0.00";
+        } else {
+          nightsText.textContent = `${data.nights} night(s)`;
+          nightsText.style.color = "var(--text-main)";
+          costVal.textContent = `$${data.total_cost.toFixed(2)}`;
+        }
+      } catch (err) {
+        nightsText.textContent = "Calculation error";
+        costVal.textContent = "$0.00";
+      }
+    }
+
+    // Submit Book Form
+    async function handleBookingSubmit(event) {
+      event.preventDefault();
+      const customer_id = document.getElementById("bookingCustomer").value;
+      const room_id = document.getElementById("bookingRoom").value;
+      const check_in = document.getElementById("bookingCheckIn").value;
+      const check_out = document.getElementById("bookingCheckOut").value;
+
+      if (!customer_id || !room_id || !check_in || !check_out) {
+        showToast("Please fill all booking parameters.", false);
+        return;
+      }
+
+      const checkInDate = new Date(check_in);
+      const checkOutDate = new Date(check_out);
+      if (checkOutDate <= checkInDate) {
+        showToast("Check-Out date must be after Check-In date.", false);
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_BASE}/api/bookings`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ customer_id, room_id, check_in, check_out })
+        });
+        
+        const data = await response.json();
+        if (response.ok && data.success) {
+          showToast("Booking confirmed and room reserved!");
+          document.getElementById("bookingForm").reset();
+          document.getElementById("bookingNightsText").textContent = "0 nights";
+          document.getElementById("bookingCostVal").textContent = "$0.00";
+          refreshAllData();
+        } else {
+          showToast(data.error || "Booking transaction failed.", false);
+        }
+      } catch (err) {
+        showToast("Error submitting booking.", false);
+      }
+    }
+
+    // ----------------- AUTOMATED CHECKOUT & INVOICING -----------------
+    function handleCheckoutBookingChange() {
+      const select = document.getElementById("checkoutBooking");
+      const textarea = document.getElementById("invoiceDisplay");
+      
+      if (!select.value) {
+        textarea.value = "";
+        return;
+      }
+
+      const opt = select.options[select.selectedIndex];
+      const booking = JSON.parse(opt.dataset.json);
+      
+      const preview = `Booking Details Preview:\n-------------------------------------\n` +
+                      `Guest Name:    ${booking.customer.name}\n` +
+                      `Mobile Number: ${booking.customer.mobile}\n` +
+                      `Room Number:   ${booking.room.room_number} (${booking.room.room_type})\n` +
+                      `Rate / Night:  $${booking.room.price.toFixed(2)}\n` +
+                      `Dates:         ${booking.check_in} to ${booking.check_out}\n` +
+                      `Total Charges: $${booking.total_cost.toFixed(2)}\n` +
+                      `Current Status: ACTIVE (Occupied)\n\n` +
+                      `Click below to process the checkout and release the room.`;
+      
+      textarea.value = preview;
+    }
+
+    async function processCheckout() {
+      const select = document.getElementById("checkoutBooking");
+      const bookingId = select.value;
+
+      if (!bookingId) {
+        showToast("Please select a booking to checkout.", false);
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_BASE}/api/checkout`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ booking_id: bookingId })
+        });
+        
+        const data = await response.json();
+        if (response.ok && data.success) {
+          // Display the formal invoice receipt in Multiline TextBox
+          document.getElementById("invoiceDisplay").value = data.invoice;
+          showToast("Guest checkout processed! Room has been released.");
+          refreshAllData();
+          
+          // clear selection after processing
+          select.value = "";
+        } else {
+          showToast(data.error || "Failed to process checkout.", false);
+        }
+      } catch (err) {
+        showToast("Error processing checkout request.", false);
+      }
+    }
+
+    // Helper to escape HTML tags for safety
+    function escapeHtml(text) {
+      if (!text) return "";
+      const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      };
+      return String(text).replace(/[&<>"']/g, function(m) { return map[m]; });
+    }
+  </script>
+
+</body>
+</html>

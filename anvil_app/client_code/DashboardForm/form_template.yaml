@@ -1,0 +1,160 @@
+# DashboardForm layout configuration
+container:
+  type: HtmlTemplate
+  properties: {html: '@theme:standard-page.html'}
+components:
+- type: ColumnPanel
+  name: main_layout
+  layout_properties: {slot: default}
+  components:
+  # Navigation / Headers
+  - type: Label
+    name: lbl_header
+    properties: {text: "Grand Horizon Hotel Management Dashboard", role: headline, align: left}
+  - type: Button
+    name: btn_logout
+    properties: {text: "Logout", role: secondary}
+    event_bindings: {click: btn_logout_click}
+  
+  # Tab Navigation Row
+  - type: FlowPanel
+    name: nav_tabs_panel
+    components:
+    - type: Button
+      name: btn_tab_customers
+      properties: {text: "Customers Registry"}
+      event_bindings: {click: btn_tab_customers_click}
+    - type: Button
+      name: btn_tab_rooms
+      properties: {text: "Room Configuration"}
+      event_bindings: {click: btn_tab_rooms_click}
+    - type: Button
+      name: btn_tab_booking
+      properties: {text: "Booking Engine"}
+      event_bindings: {click: btn_tab_booking_click}
+    - type: Button
+      name: btn_tab_checkout
+      properties: {text: "Checkout & Billing"}
+      event_bindings: {click: btn_tab_checkout_click}
+      
+  # Tab 1: Customers Panel
+  - type: ColumnPanel
+    name: panel_customers
+    properties: {visible: true}
+    components:
+    - type: Card
+      name: card_customer_add
+      components:
+      - type: Label
+        properties: {text: "Add New Guest", role: sub-title}
+      - type: TextBox
+        name: txt_customer_name
+        properties: {placeholder: "Full Name"}
+      - type: TextBox
+        name: txt_customer_mobile
+        properties: {placeholder: "Mobile Number"}
+      - type: TextBox
+        name: txt_customer_id
+        properties: {placeholder: "ID / Passport Number"}
+      - type: Button
+        name: btn_customer_save
+        properties: {text: "Save Customer", role: primary-color}
+        event_bindings: {click: btn_customer_save_click}
+    - type: DataGrid
+      name: grid_customers
+      properties:
+        columns:
+        - {id: A, name: 'Full Name', key: name}
+        - {id: B, name: 'Mobile', key: mobile}
+        - {id: C, name: 'ID Number', key: id_number}
+        - {id: D, name: 'Actions', key: actions}
+
+  # Tab 2: Rooms Panel
+  - type: ColumnPanel
+    name: panel_rooms
+    properties: {visible: false}
+    components:
+    - type: Card
+      name: card_room_add
+      components:
+      - type: Label
+        properties: {text: "Configure Room", role: sub-title}
+      - type: TextBox
+        name: txt_room_number
+        properties: {placeholder: "Room Number"}
+      - type: DropDown
+        name: dd_room_type
+        properties: {items: ["Standard", "Deluxe", "Suite"]}
+      - type: TextBox
+        name: txt_room_price
+        properties: {placeholder: "Price per Night ($)", type: number}
+      - type: Button
+        name: btn_room_save
+        properties: {text: "Add Room", role: primary-color}
+        event_bindings: {click: btn_room_save_click}
+    - type: DataGrid
+      name: grid_rooms
+      properties:
+        columns:
+        - {id: A, name: 'Room Number', key: room_number}
+        - {id: B, name: 'Room Type', key: room_type}
+        - {id: C, name: 'Price/Night', key: price}
+        - {id: D, name: 'Status', key: status}
+
+  # Tab 3: Booking Engine Panel
+  - type: ColumnPanel
+    name: panel_booking
+    properties: {visible: false}
+    components:
+    - type: Card
+      name: card_booking_make
+      components:
+      - type: Label
+        properties: {text: "Book a Room", role: sub-title}
+      - type: DropDown
+        name: dd_booking_customer
+        properties: {placeholder: "Select Customer"}
+      - type: DropDown
+        name: dd_booking_room
+        properties: {placeholder: "Select Available Room"}
+        event_bindings: {change: dd_booking_room_change}
+      - type: DatePicker
+        name: dp_check_in
+        properties: {placeholder: "Check-in Date"}
+        event_bindings: {change: dp_check_in_change}
+      - type: DatePicker
+        name: dp_check_out
+        properties: {placeholder: "Check-out Date"}
+        event_bindings: {change: dp_check_out_change}
+      - type: Label
+        name: lbl_booking_nights
+        properties: {text: "0 nights"}
+      - type: Label
+        name: lbl_booking_total
+        properties: {text: "$0.00", role: title}
+      - type: Button
+        name: btn_book_room
+        properties: {text: "Confirm Booking", role: primary-color}
+        event_bindings: {click: btn_book_room_click}
+
+  # Tab 4: Checkout Panel
+  - type: ColumnPanel
+    name: panel_checkout
+    properties: {visible: false}
+    components:
+    - type: Card
+      name: card_checkout_process
+      components:
+      - type: Label
+        properties: {text: "Process Guest Checkout", role: sub-title}
+      - type: DropDown
+        name: dd_checkout_booking
+        properties: {placeholder: "Select Active Booking"}
+        event_bindings: {change: dd_checkout_booking_change}
+      - type: TextArea
+        name: txt_invoice_display
+        properties: {placeholder: "Invoice receipt will be printed here...", read_only: true, height: 350}
+      - type: Button
+        name: btn_process_checkout
+        properties: {text: "Process Checkout & Generate Invoice", role: primary-color}
+        event_bindings: {click: btn_process_checkout_click}

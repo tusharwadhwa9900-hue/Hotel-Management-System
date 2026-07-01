@@ -1,0 +1,74 @@
+# Anvil configuration file
+
+name: Hotel Management System
+services:
+- source: /runtime/services/tables.yml
+  client_config: {}
+  server_config: {}
+- source: /runtime/services/anvil/users.yml
+  client_config: {allow_signup: false, enable_email_auth: true}
+  server_config: {}
+
+db_schema:
+  customers:
+    title: Customers
+    client_permission: none
+    server_permission: admin
+    columns:
+    - name: name
+      type: string
+      admin_ui: {width: 200}
+    - name: mobile
+      type: string
+      admin_ui: {width: 150}
+    - name: id_number
+      type: string
+      admin_ui: {width: 150}
+  
+  rooms:
+    title: Rooms
+    client_permission: none
+    server_permission: admin
+    columns:
+    - name: room_number
+      type: string
+      admin_ui: {width: 100}
+    - name: room_type
+      type: string
+      admin_ui: {width: 150}
+    - name: price
+      type: number
+      admin_ui: {width: 100}
+    - name: status
+      type: string
+      admin_ui: {width: 120} # 'Available' or 'Booked'
+
+  bookings:
+    title: Bookings
+    client_permission: none
+    server_permission: admin
+    columns:
+    - name: customer
+      type: link_single
+      target: customers
+      admin_ui: {width: 200}
+    - name: room
+      type: link_single
+      target: rooms
+      admin_ui: {width: 150}
+    - name: check_in
+      type: date
+      admin_ui: {width: 120}
+    - name: check_out
+      type: date
+      admin_ui: {width: 120}
+    - name: total_cost
+      type: number
+      admin_ui: {width: 120}
+    - name: status
+      type: string
+      admin_ui: {width: 120} # 'Active' or 'Checked Out'
+
+dependencies: []
+package_name: hotel_management_system
+startup_form: LoginForm

@@ -1,0 +1,22 @@
+# LoginForm layout configuration
+container:
+  type: HtmlTemplate
+  properties: {html: '@theme:standard-page.html'}
+components:
+- type: Card
+  name: card_login
+  layout_properties: {slot: default}
+  components:
+  - type: Label
+    name: lbl_title
+    properties: {text: "Admin Login Portal", role: title, align: center}
+  - type: TextBox
+    name: txt_username
+    properties: {placeholder: "Enter Admin Username", type: text}
+  - type: TextBox
+    name: txt_password
+    properties: {placeholder: "Enter Password", hide_text: true}
+  - type: Button
+    name: btn_login
+    properties: {text: "Login", role: primary-color}
+    event_bindings: {click: btn_login_click}
