@@ -35,10 +35,7 @@ The local simulator runs purely on Python's standard library. No `pip install` c
 2. **Access the App**:
    Open your web browser and navigate to:
    [http://localhost:8000](http://localhost:8000)
-3. **Log In**:
-   * **Username**: `admin`
-   * **Password**: `admin123`
-4. **Stop the Server**:
+3. **Stop the Server**:
    Press `Ctrl + C` in the terminal to stop the local web server.
 ---
 ## 2. How to Deploy to Anvil.works (Cloud Platform)
